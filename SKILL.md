@@ -33,7 +33,7 @@ standard error. Some, as apache, ask for a login even to search.
 ```sh
 bz bug list -R samba -S 'notifyd inotify'        # words: quicksearch
 bz bug list -R samba -A @me -s all               # fields; @me needs the key
-bz bug status -R samba                           # your open bugs (needs the key)
+bz bug status -R samba [--all]                   # your open bugs (needs the key)
 bz bug view -R samba 16303 [--comments]          # fields, attachments, comments
 bz product list -R samba                         # products that take new bugs
 bz product view -R samba 'Samba 4.1 and newer'   # components and versions
@@ -48,7 +48,8 @@ bz api -R samba bug/16303 -f include_fields=id,status   # any GET of the REST AP
 `-L`/`--limit`. Words alone go to quicksearch, which searches the
 comments too; with fields they match the summary, as quicksearch ignores
 other criteria. `bug status` lists the open bugs that the user reported,
-is assigned or is CC'd to, the last changed first.
+is assigned or is CC'd to, the last changed first; `--all` adds the
+closed ones.
 
 `product` and `field` list only the active choices, those a new bug can
 take; a Bugzilla keeps old versions and the like inactive. The choices

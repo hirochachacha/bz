@@ -131,9 +131,10 @@ func bugList(args []string) error {
 
 // bugStatus lists the open bugs of the user of the API key: those they
 // reported, those assigned to them and those they follow, the last
-// changed first.
+// changed first. With --all it lists the closed bugs too.
 func bugStatus(args []string) error {
 	f := newFlags("bug status", true)
+	all := f.Bool("all", false, "list the closed bugs too")
 	f.Parse(args)
 	if err := f.wantArgs(0, 0); err != nil {
 		return err
@@ -147,7 +148,10 @@ func bugStatus(args []string) error {
 		{"Assigned to you", "assigned_to"},
 		{"CC'd to you", "cc"},
 	} {
-		params := url.Values{"resolution": {"---"}}
+		params := url.Values{}
+		if !*all {
+			params.Set("resolution", "---")
+		}
 		if err := s.userParam(params, section.field, "@me"); err != nil {
 			return err
 		}
